@@ -224,3 +224,10 @@ Returns: \<NOTHING>
 
 Registers a global error handler on the connection, if any query on the connection causes an error, that function will be called with _this = [errorString, errorCode, query, result] (Do I want query in there? Need to add a way to turn query into string then)  
 
+### `connection dbConnectionEnableThrow bool`
+connection: \<DBCONNECTION> - A connection  
+bool: \<BOOL> - throwing enabled or disabled
+
+Returns: \<NOTHING>  
+
+Makes dbExecuteQuery and dbWaitForResult throw SQF Exceptions that can be caught using https://community.bistudio.com/wiki/catch
