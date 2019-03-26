@@ -31,3 +31,4 @@ Other subfolders or renaming the @InterceptDB folder doesn't work. Folder name i
 
 The config is loaded at preInit. If anything on the config loading fails, a error will be printed to the RPT.
 
+#TODO if people need it, add ability to set connection options in config.
