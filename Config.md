@@ -25,3 +25,6 @@ statements:
   queriesCanBeMultiline=1 AND
   thatsWhyILikeYAML=5;
 ```
+
+Config has to be in Arma 3\@InterceptDB\config.yaml
+Other subfolders or renaming the @InterceptDB folder doesn't work. Folder name is also case sensitive on linux.
