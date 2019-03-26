@@ -1,0 +1,27 @@
+Example config file:
+```yaml
+accounts:
+ maindb: #production db, don't break things here!
+  ip: 127.0.0.1
+  username: root
+  password: lulz
+  database: production
+  port: 3306 #optional
+ testdb: #testserver
+  ip: 127.0.0.2
+  username: root
+  password: lulz
+  database: production
+  port: 3306 #optional
+
+statements:
+ insertStuff: INSERT INTO table (a,b,c) VALUES (?,?,?)
+ deleteStuff: DELETE FROM table WHERE a=?
+ longQuery: >
+  SELECT stuff
+  FROM table
+  WHERE
+  isThisALongQuery=1 AND
+  queriesCanBeMultiline=1 AND
+  thatsWhyILikeYAML=5;
+```
