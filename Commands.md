@@ -118,3 +118,37 @@ Returns: \<ASYNC_RESULT>
 This function executes the query in a seperate thread and returns a handle to the task.
 You can bind callbacks to it, or wait on the task to finish (see below)
 
+# Handling Async results
+
+### `result dbBindCallback [code, (arguments)]`  
+result: \<ASYNC_RESULT> - Value returned by dbExecuteAsync  
+code: \<CODE> - Script to execute once the results are ready  
+arguments: \<ANY> - Arguments passed to the code.  
+
+Returns: \<NOTHING>  
+
+Code will be called with _this = [\<RESULT>, arguments]  
+
+Example:
+```sqf
+_result dbBindCallback [{
+    params ["_result", "_args"];
+    //_Args=1
+    DB_RES = [dbResultToArray _result, _args]; 
+    systemChat "got result!";
+}, 1];
+```
+
+
+### `dbWaitForResult result`  
+result: \<ASYNC_RESULT> - Value returned by dbExecuteAsync  
+
+Returns: \<RESULT>  
+
+Does exactly what you think it does. But also freezes the game even in scheduled! (to be changed in future updates)  
+Essentially converts a ASYNC_RESULT into a normal RESULT  
+
+Example: `_result = dbWaitForResult _asyncResult`;  
+
+
+# Getting results
