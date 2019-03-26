@@ -185,3 +185,33 @@ values can be of type NUMBER, STRING, BOOL, NIL (null values from the database w
 
 
 
+# Future commands that aren't yet implemented
+
+### `dbResultError result`  
+result: \<RESULT> - The result  
+
+Returns: \<STRING>  
+
+Returns error as string if an error occurred while querying. Returns nil if there is no error. (Should it return empty string instead?)
+
+### `dbResultErrorNum result`  
+result: \<RESULT> - The result  
+
+Returns: \<NUMBER>  
+
+Returns error code if there is one. Returns 0 if there is none.
+
+### `dbResultIsError result`  
+result: \<RESULT> - The result  
+
+Returns: \<BOOL>  
+
+Checks if a error occured in the query.
+
+### `dbIsConnected connection` (Or dbConnectionIsConnected?)  
+connection: \<DBCONNECTION> - A connection
+
+Returns: \<BOOL>  
+
+Returns whether the connection is currently connected to the database server.
+
