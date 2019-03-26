@@ -231,3 +231,12 @@ bool: \<BOOL> - throwing enabled or disabled
 Returns: \<NOTHING>  
 
 Makes dbExecuteQuery and dbWaitForResult throw SQF Exceptions that can be caught using https://community.bistudio.com/wiki/catch
+
+### `dbPing connection`
+connection: \<DBCONNECTION> - A connection  
+
+Returns: \<BOOL>  
+
+Executes a `SELECT 1;` on the database server and returns true if it get's 1 back. Returns false on error.
+Suspends in scheduled, freezes in unscheduled.
+(Should this return the actual error string somehow?, Should this call error handlers?)
