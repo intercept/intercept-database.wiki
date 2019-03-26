@@ -28,3 +28,6 @@ statements:
 
 Config has to be in Arma 3\@InterceptDB\config.yaml
 Other subfolders or renaming the @InterceptDB folder doesn't work. Folder name is also case sensitive on linux.
+
+The config is loaded at preInit. If anything on the config loading fails, a error will be printed to the RPT.
+
