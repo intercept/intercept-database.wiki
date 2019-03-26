@@ -99,7 +99,8 @@ _query -> `SELECT data FROM table WHERE ?=?`
 
 # Executing queries
 
-### `dbExecute query`  
+### `connection dbExecute query`  
+connection: \<DBConnection> - The connection to execute the query on  
 query: \<QUERY> - the query object returned by dbPrepareQuery  
 
 Returns: \<RESULT>  
@@ -108,7 +109,8 @@ This function behaves differently in scheduled and unscheduled.
 Scheduled: Suspends the script like a sleep/waitUntil would do, and continues once result is ready.  
 Unscheduled: Freezes the game until the result is ready. (You probably want to use `dbExecuteAsync`)  
 
-### `dbExecuteAsync query`  
+### `connection dbExecuteAsync query`  
+connection: \<DBConnection> - The connection to execute the query on  
 query: \<QUERY> - the query object returned by dbPrepareQuery  
 
 Returns: \<ASYNC_RESULT>  
