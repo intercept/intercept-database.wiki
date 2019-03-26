@@ -4,9 +4,9 @@ Welcome to the intercept-database wiki!
 # Connection Commands
 
 ### `dbCreateConnection configName`  
-configName: \<STRING> - The config name of the connection
+configName: \<STRING> - The config name of the connection  
 
-Returns: \<DBConnection>
+Returns: \<DBConnection>  
   
 Creates a connection based on details in the config file in accounts.<configName>  
 
@@ -18,58 +18,63 @@ user: \<STRING> - the user to log in with
 pw: \<STRING> - the password (duh)  
 db: \<STRING> - the database to use (Equal to `use <db>` SQL command)  
 
-Returns: \<DBConnection>
+Returns: \<DBConnection>  
 
-Creates a connection. The actual connection to the database server is only made on first query.
+Creates a connection. The actual connection to the database server is only made on first query.  
 
 # Building Queries
 
 ### `dbPrepareQuery query`  
 query: \<STRING> - The SQL Query String  
 
-Returns: \<QUERY>
+Returns: \<QUERY>  
 
-Prepares a query.
+Prepares a query.  
 
 ### `dbPrepareQuery [query, bindValues]`  
 query: \<STRING> - The SQL Query String  
-bindValues: \<ARRAY> - List of values to bind to `?` in the query string.
+bindValues: \<ARRAY> - List of values to bind to `?` in the query string.  
 
-Returns: \<QUERY>
+Returns: \<QUERY>  
 
-Prepares a query and already binds some values to it.
+Prepares a query and already binds some values to it.  
 
-Example: `dbPrepareQuery ["SELECT ? FROM ? WHERE ?=?", ["data", "table", "value", 5]]`
--> `SELECT data FROM table WHERE value=5`
+Example: `dbPrepareQuery ["SELECT ? FROM ? WHERE ?=?", ["data", "table", "value", 5]]`  
+-> `SELECT data FROM table WHERE value=5`  
 
 
 ### `dbPrepareQueryConfig configName`  
-configName: \<STRING> - The config name of the query
+configName: \<STRING> - The config name of the query  
 
-Returns: \<QUERY>
+Returns: \<QUERY>  
 
 Prepares a query based on details in the config file in statements.<configName>  
 
 ### `dbPrepareQueryConfig [configName, bindValues]`  
-configName: \<STRING> - The config name of the query
-bindValues: \<ARRAY> - List of values to bind to `?` in the query string (See above)
+configName: \<STRING> - The config name of the query  
+bindValues: \<ARRAY> - List of values to bind to `?` in the query string (See above)  
 
-Returns: \<QUERY>
+Returns: \<QUERY>  
 
 Prepares a query based on details in the config file in statements.<configName>  
 
 
-### `dbBindValue value`  
+### `query dbBindValue value`  
+query: \<QUERY>  
 value: \<STRING> OR \<NUMBER> OR \<BOOL> - Value to bind to the next unbound `?` in the query  
 
-Returns: \<NOTHING>
+Returns: \<NOTHING>  
 
-### `dbBindValueArray [value, value...]`  
-value: \<STRING> OR \<NUMBER> OR \<BOOL> - Value to bind to the next unbound `?` in the query
+This command modifies the value in `query`. If you want to keep the old query intact you need to `dbCopyQuery` first.  
 
-Returns: \<NOTHING>
+### `query dbBindValueArray [value, value...]`  
+query: \<QUERY>  
+value: \<STRING> OR \<NUMBER> OR \<BOOL> - Value to bind to the next unbound `?` in the query  
+
+Returns: \<NOTHING>  
   
-Binds multiple values to the next ? in the query, in same order as the ? occur in the query.  
+Binds multiple values to the next ? in the query, in same order as the ? occur in the query. 
+This command modifies the value in `query`. If you want to keep the old query intact you need to `dbCopyQuery` first.  
 
 Example: `_query = dbPrepareQuery "SELECT ? FROM ? WHERE ?=?"`  
 `_query dbBindValueArray ["data", "table", "value", 5]`  
@@ -78,7 +83,7 @@ Example: `_query = dbPrepareQuery "SELECT ? FROM ? WHERE ?=?"`
 ### `dbCopyQuery query`  
 query: \<QUERY> - the query object returned by dbPrepareQuery  
 
-Returns: \<NOTHING>
+Returns: \<NOTHING>  
 
 Copies a query with all currently bound values.  
 Example: `_query = dbPrepareQuery "SELECT ? FROM ? WHERE ?=?"`  
@@ -94,4 +99,20 @@ _query -> `SELECT data FROM table WHERE ?=?`
 
 # Executing queries
 
+### `dbExecute query`  
+query: \<QUERY> - the query object returned by dbPrepareQuery  
+
+Returns: \<RESULT>  
+
+This function behaves differently in scheduled and unscheduled.  
+Scheduled: Suspends the script like a sleep/waitUntil would do, and continues once result is ready.  
+Unscheduled: Freezes the game until the result is ready. (You probably want to use `dbExecuteAsync`)  
+
+### `dbExecuteAsync query`  
+query: \<QUERY> - the query object returned by dbPrepareQuery  
+
+Returns: \<ASYNC_RESULT>  
+
+This function executes the query in a seperate thread and returns a handle to the task.
+You can bind callbacks to it, or wait on the task to finish (see below)
 
