@@ -192,14 +192,14 @@ result: \<RESULT> - The result
 
 Returns: \<STRING>  
 
-Returns error as string if an error occurred while querying. Returns nil if there is no error. (Should it return empty string instead?)
+Returns error as string if an error occurred while querying. Returns nil if there is no error. (Should it return empty string instead?)  
 
 ### `dbResultErrorNum result`  
 result: \<RESULT> - The result  
 
 Returns: \<NUMBER>  
 
-Returns error code if there is one. Returns 0 if there is none.
+Returns error code if there is one. Returns 0 if there is none.  
 
 ### `dbResultIsError result`  
 result: \<RESULT> - The result  
@@ -209,9 +209,18 @@ Returns: \<BOOL>
 Checks if a error occured in the query.
 
 ### `dbIsConnected connection` (Or dbConnectionIsConnected?)  
-connection: \<DBCONNECTION> - A connection
+connection: \<DBCONNECTION> - A connection  
 
 Returns: \<BOOL>  
 
-Returns whether the connection is currently connected to the database server.
+Returns whether the connection is currently connected to the database server.  
+
+
+### `connection dbConnectionAddErrorHandler code`
+connection: \<DBCONNECTION> - A connection  
+code: \<CODE> - Script code.  
+
+Returns: \<NOTHING>  
+
+Registers a global error handler on the connection, if any query on the connection causes an error, that function will be called with _this = [errorString, errorCode, query, result] (Do I want query in there? Need to add a way to turn query into string then)  
 
