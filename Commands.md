@@ -152,3 +152,36 @@ Example: `_result = dbWaitForResult _asyncResult`;
 
 
 # Getting results
+
+### `dbResultAffectedRows result`  
+result: \<RESULT> - The result  
+
+Returns: \<NUMBER>  
+
+Returns number of affected rows. woah.  
+
+### `dbResultLastInsertId result`  
+result: \<RESULT> - The result  
+
+Returns: \<NUMBER>  
+
+Returns last insert id. woah.  
+
+
+### `dbResultToArray result`  
+result: \<RESULT> - The result  
+
+Returns: \<ARRAY>  
+
+Turns the result set into an array of rows.  
+
+Like this [row1,row2,row3];  
+
+Each row being an array made up of the values in that returned row.  
+
+row1 = [value1, value2, value3]  
+
+values can be of type NUMBER, STRING, BOOL, NIL (null values from the database will be returned as nil entries in the array)  
+
+
+
