@@ -117,7 +117,7 @@ Returns: \<ASYNC_RESULT>
 
 This function executes the query in a seperate thread and returns a handle to the task.  
 You can bind callbacks to it, or wait on the task to finish (see below)  
-IMPORTANT! The Async query creates a copy of the connection in a worker thread, meaning even after the query has successfully executed, the connection itself will still not be connected to the database server, because only a copy of it that you cannot see has connected to the server.
+IMPORTANT! The Async query creates a copy of the connection in a worker thread, meaning even after the query has successfully executed, the connection itself will still not be connected to the database server, because only a copy of it that you cannot see has connected to the server. This might be changed in the future.
 
 # Handling Async results
 
