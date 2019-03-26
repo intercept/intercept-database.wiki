@@ -241,3 +241,25 @@ Returns: \<BOOL>
 Executes a `SELECT 1;` on the database server and returns true if it get's 1 back. Returns false on error.
 Suspends in scheduled, freezes in unscheduled.
 (Should this return the actual error string somehow?, Should this call error handlers?)
+
+
+### `query dbBindNamedValue [name, value]`  
+query: \<QUERY>  
+name: \<STRING> - Name of the value to bind  
+value: \<STRING> OR \<NUMBER> OR \<BOOL> - Value to bind to the next unbound `<name>` in the query  
+
+Returns: \<NOTHING>  
+
+This command modifies the value in `query`. If you want to keep the old query intact you need to `dbCopyQuery` first.  
+`SELECT <value> FROM <table>;`  
+dbBindNamedValue ["value", "onions"];  
+dbBindNamedValue ["table", "shoppinglist"];  
+-> `SELECT onions FROM shoppinglist`  
+
+Maybe other syntax would be better? `$name`? `:name` ?
+
+`:name` seems to be standard elsewhere 
+https://www.php.net/manual/de/pdostatement.bindparam.php
+https://www.javaworld.com/article/2077706/named-parameters-for-preparedstatement.html
+https://docs.oracle.com/cd/B10501_01/appdev.920/a96584/oci05bnd.htm
+https://www.sqlite.org/c3ref/bind_blob.html
