@@ -41,7 +41,10 @@ Registers a global error handler on the connection, if any query on the connecti
 There can be multiple error handlers, they will be executed from first to last added.
 If one of the error handlers returns `true` the error will be considered handled and the other handlers won't be called.  
 If error handlers are present, errors won't be printed to RPT.  
-
+Example _this:  
+`19:09:39 ["Lost connection to MySQL server at 'reading authorization packet', system error: 10061",2013,"testQuery5"]`  
+`["You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'testQuery5' at line 1",1064,"testQuery5"]`  
+`19:11:56 ["Unknown column 'none' in 'field list'",1054,"SELECT none"]`  
 
 # Building Queries
 
