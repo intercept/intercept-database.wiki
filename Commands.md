@@ -194,6 +194,17 @@ row1 = [value1, value2, value3]
 values can be of type NUMBER, STRING, BOOL, NIL (null values from the database will be returned as nil entries in the array)  
 
 
+### `dbResultToParsedArray result` (Since version 1.0)  
+result: \<RESULT> - The result  
+
+Returns: \<ARRAY>  
+
+Like dbResultToArray. But tries to parse all string values from the database.  
+Turns `"true"` into `true`  
+Turns `"[1,2,3,4]"` into `[1,2,3,4]`  
+Turns `"123"` into `123`  
+If string starts with `[` it get's put through parseSimpleArray  
+If string starts with t/f/T/F/number it get's wrapped in [] and put through parseSimpleArray  
 
 # Future commands that aren't yet implemented
 
