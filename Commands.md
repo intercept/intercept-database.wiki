@@ -40,6 +40,7 @@ Returns: \<NOTHING>
 Registers a global error handler on the connection, if any query on the connection causes an error, that function will be called with _this = [errorString, errorCode, query].  
 There can be multiple error handlers, they will be executed from first to last added.
 If one of the error handlers returns `true` the error will be considered handled and the other handlers won't be called.  
+If error handlers are present, errors won't be printed to RPT.  
 
 
 # Building Queries
