@@ -22,6 +22,15 @@ Returns: \<DBConnection>
 
 Creates a connection. The actual connection to the database server is only made on first query.  
 
+### `dbIsConnected connection` (Since version 1.0)  
+connection: \<DBCONNECTION> - A connection  
+
+Returns: \<BOOL>  
+
+Returns whether the connection is currently connected to the database server.  
+Also checks if a worker thread is connected  
+
+
 # Building Queries
 
 ### `dbPrepareQuery query`  
@@ -208,14 +217,6 @@ result: \<RESULT> - The result
 Returns: \<BOOL>  
 
 Checks if a error occured in the query.
-
-### `dbIsConnected connection` (Or dbConnectionIsConnected?)  
-connection: \<DBCONNECTION> - A connection  
-
-Returns: \<BOOL>  
-
-Returns whether the connection is currently connected to the database server.  
-
 
 ### `connection dbConnectionAddErrorHandler code`
 connection: \<DBCONNECTION> - A connection  
