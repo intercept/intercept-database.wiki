@@ -223,6 +223,14 @@ Turns `"123"` into `123`
 If string starts with `[` it get's put through parseSimpleArray  
 If string starts with t/f/T/F/number it get's wrapped in [] and put through parseSimpleArray  
 
+# Misc Commands
+
+### `dbVersion` (Since Version 1.0)  
+Returns: \<STRING>  
+  
+Returns current version of InterceptDB extension.
+
+
 # Future commands that aren't yet implemented
 
 ### `dbResultError result`  
