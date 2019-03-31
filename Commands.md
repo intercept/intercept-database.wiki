@@ -31,6 +31,17 @@ Returns whether the connection is currently connected to the database server.
 Also checks if a worker thread is connected  
 
 
+### `connection dbConnectionAddErrorHandler code` (Since version 1.0)  
+connection: \<DBCONNECTION> - A connection  
+code: \<CODE> - Script code.  
+
+Returns: \<NOTHING>  
+
+Registers a global error handler on the connection, if any query on the connection causes an error, that function will be called with _this = [errorString, errorCode, query].  
+There can be multiple error handlers, they will be executed from first to last added.
+If one of the error handlers returns `true` the error will be considered handled and the other handlers won't be called.  
+
+
 # Building Queries
 
 ### `dbPrepareQuery query`  
@@ -228,14 +239,6 @@ result: \<RESULT> - The result
 Returns: \<BOOL>  
 
 Checks if a error occured in the query.
-
-### `connection dbConnectionAddErrorHandler code`
-connection: \<DBCONNECTION> - A connection  
-code: \<CODE> - Script code.  
-
-Returns: \<NOTHING>  
-
-Registers a global error handler on the connection, if any query on the connection causes an error, that function will be called with _this = [errorString, errorCode, query, result] (Do I want query in there? Need to add a way to turn query into string then)  
 
 ### `connection dbConnectionEnableThrow bool`
 connection: \<DBCONNECTION> - A connection  
