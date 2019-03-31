@@ -31,6 +31,17 @@ Returns whether the connection is currently connected to the database server.
 Also checks if a worker thread is connected  
 
 
+
+### `dbPing connection` (Since version 1.0)  
+connection: \<DBCONNECTION> - A connection  
+
+Returns: \<BOOL>  
+
+Executes a `SELECT 1;` on the database server and returns true if it get's 1 back. Returns false on error.  
+Suspends in scheduled, freezes in unscheduled.  
+(Should this return the actual error string somehow?, Should this call error handlers?)  
+
+
 ### `connection dbConnectionAddErrorHandler code` (Since version 1.0)  
 connection: \<DBCONNECTION> - A connection  
 code: \<CODE> - Script code.  
@@ -38,7 +49,7 @@ code: \<CODE> - Script code.
 Returns: \<NOTHING>  
 
 Registers a global error handler on the connection, if any query on the connection causes an error, that function will be called with _this = [errorString, errorCode, query].  
-There can be multiple error handlers, they will be executed from first to last added.
+There can be multiple error handlers, they will be executed from first to last added.  
 If one of the error handlers returns `true` the error will be considered handled and the other handlers won't be called.  
 If error handlers are present, errors won't be printed to RPT.  
 Example _this:  
@@ -261,16 +272,6 @@ bool: \<BOOL> - throwing enabled or disabled
 Returns: \<NOTHING>  
 
 Makes dbExecuteQuery and dbWaitForResult throw SQF Exceptions that can be caught using https://community.bistudio.com/wiki/catch
-
-### `dbPing connection`
-connection: \<DBCONNECTION> - A connection  
-
-Returns: \<BOOL>  
-
-Executes a `SELECT 1;` on the database server and returns true if it get's 1 back. Returns false on error.
-Suspends in scheduled, freezes in unscheduled.
-(Should this return the actual error string somehow?, Should this call error handlers?)
-
 
 ### `query dbBindNamedValue [name, value]`  
 query: \<QUERY>  
