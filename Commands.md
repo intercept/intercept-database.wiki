@@ -4,12 +4,12 @@ Welcome to the intercept-database wiki!
 # Connection Commands
 
 ### `dbCreateConnection configName`  
-configName: \<STRING> - The config name of the connection  
+configName: \<STRING> - The config name(case-sensitive) of the connection  
 
 Returns: \<DBConnection>  
   
 Creates a connection based on details in the config file in accounts.<configName>  
-
+Connection is not established until the first query.  
 
 ### `dbCreateConnection [ip, port, user, pw, db]`  
 ip: \<STRING> - the IP Address or Domain of the database server  
@@ -21,6 +21,7 @@ db: \<STRING> - the database to use (Equal to `use <db>` SQL command)
 Returns: \<DBConnection>  
 
 Creates a connection. The actual connection to the database server is only made on first query.  
+Connection is not established until the first query.  
 
 ### `dbIsConnected connection` (Since version 1.0)  
 connection: \<DBCONNECTION> - A connection  
@@ -81,14 +82,14 @@ Example: `dbPrepareQuery ["SELECT ? FROM ? WHERE ?=?", ["data", "table", "value"
 
 
 ### `dbPrepareQueryConfig configName`  
-configName: \<STRING> - The config name of the query  
+configName: \<STRING> - The config name(case-sensitive) of the query  
 
 Returns: \<QUERY>  
 
 Prepares a query based on details in the config file in statements.<configName>  
 
 ### `dbPrepareQueryConfig [configName, bindValues]`  
-configName: \<STRING> - The config name of the query  
+configName: \<STRING> - The config name(case-sensitive) of the query  
 bindValues: \<ARRAY> - List of values to bind to `?` in the query string (See above)  
 
 Returns: \<QUERY>  
