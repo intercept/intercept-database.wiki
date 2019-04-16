@@ -43,7 +43,7 @@ Suspends in scheduled, freezes in unscheduled.
 (Should this return the actual error string somehow?, Should this call error handlers?)  
 
 
-### `connection dbConnectionAddErrorHandler code` (Since version 1.0)  
+### `connection dbAddErrorHandler code` (Since version 1.0)  
 connection: \<DBCONNECTION> - A connection  
 code: \<CODE> - Script code.  
 
