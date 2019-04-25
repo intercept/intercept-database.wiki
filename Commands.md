@@ -59,6 +59,13 @@ Example _this:
 `19:11:56 ["Unknown column 'none' in 'field list'",1054,"SELECT none"]`  
 #TODO add the query config name to _this too.  
 
+### `connection dbLoadSchema schemaName` (Since version 1.1)  
+connection: \<DBCONNECTION> - A connection  
+schemaName: \<STRING> - schema name from config. case-sensitive.  
+
+Returns: \<NOTHING>  
+
+Executes a SQL file. Path is defined in config.
 
 # Building Queries
 
