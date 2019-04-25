@@ -24,6 +24,14 @@ statements:
   isThisALongQuery=1 AND
   queriesCanBeMultiline=1 AND
   thatsWhyILikeYAML=5;
+
+global:
+ enableDynamicQueries: true #Allow queries to be created from SQF, if false only statements from config are allowed
+
+schemas:
+ test: schema.sql #Filename relative to config.yaml to be used in dbLoadSchema
+
+
 ```
 
 Config has to be in Arma 3\@InterceptDB\config.yaml
